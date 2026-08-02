@@ -14,16 +14,13 @@ function [low_res_noisy] = degrade_image(image_input, s, noise_variance)
     end
     
     % 2. Convert to double precision (scales pixel values between 0 and 1)
-    % This is required for imnoise to work properly with Gaussian variance
     high_res_img = im2double(high_res_img);
     
     % 3. Shrink the image
     % imresize automatically applies an anti-aliasing filter before shrinking
-    % We use 1/s to divide the resolution (e.g., if s=2, scale is 0.5)
     low_res_img = imresize(high_res_img, 1/s);
     
     % 4. Add Gaussian noise
-    % Syntax: imnoise(I, 'gaussian', mean, variance)
     % We leave the mean at 0 to keep the overall brightness the same
     low_res_noisy = imnoise(low_res_img, 'gaussian', 0, noise_variance);
     
