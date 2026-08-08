@@ -9,7 +9,7 @@ s = 2; % Scale factor for Super-Resolution (2x upscale)
 % img = double(imread('../datasets/balloons_noisy.png')) / 255; 
 original_img = double(imread('../datasets/castle.jpg')) / 255;
 [~, original_name, ~] = fileparts('../datasets/castle.jpg');
-noise_var = 0.02;
+noise_var = 0.01;
 img = degrade_image('../datasets/castle.jpg', s, noise_var);
 
 % --- Parameters Initialization ---
