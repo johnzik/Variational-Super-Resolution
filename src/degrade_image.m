@@ -36,6 +36,6 @@ function [low_res_noisy] = degrade_image(image_input, s, noise_variance)
     
     %6. Save the degraded image
     new_filename = sprintf('degraded_%s_s%d_var%g.png', original_name, s, noise_variance);
-    full_save_path = fullfile('./results/degraded/', new_filename);
+    full_save_path = fullfile('../results/degraded/', new_filename);
     imwrite(low_res_noisy, full_save_path);
 end

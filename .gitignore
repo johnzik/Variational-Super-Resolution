@@ -1,0 +1,4 @@
+# Ignore these src files
+./src/VarSuperResTest.m
+./src/VarSuperRes_DynamicLamda.m
+./results/*.png

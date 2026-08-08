@@ -6,18 +6,19 @@ clear;
 % --- Load a color image ---
 s = 2; % Scale factor for Super-Resolution (2x upscale)
 
-% img = double(imread('balloons_noisy.png')) / 255; 
-original_img = double(imread('castle.jpg')) / 255;
-[~, original_name, ~] = fileparts('castle.jpg');
-img = degrade_image('castle.jpg', s, 0.01);
+% img = double(imread('../datasets/balloons_noisy.png')) / 255; 
+original_img = double(imread('../datasets/castle.jpg')) / 255;
+[~, original_name, ~] = fileparts('../datasets/castle.jpg');
+noise_var = 0.02;
+img = degrade_image('../datasets/castle.jpg', s, noise_var);
 
 % --- Parameters Initialization ---
 sgm1 = 1/8;                         % Gradient Dual Step Size - p
 sgm2 = 1;                           % Data Dual Step Size - q
 tau = 0.99/(sgm1*8 + sgm2);         % Image Step Size
-max_iter = 3;                      % Max main loop iterations
-lambda = 0.01;                      % Lagrange Quotient ë
-tol = 10^-3;                        % Convergence tolerance
+max_iter = 20;                      % Max main loop iterations
+lamda = 0.5;                        % Lagrange Quotient ë
+tol = 10^-5;                        % Convergence tolerance
 
 [rows, cols, channels] = size(img);
 if channels ~= 3
@@ -52,11 +53,16 @@ for i = 1:max_iter
      
     x_old = x;
     
-    % Loop for each RGB channel
-    for c1 = 1:3
-        % Step 1: Dual Updates (Maximize)
-        p(:,:,:,c1) = p(:,:,:,c1) + sgm1*opD(x_bar(:,:,c1), HR_rows, HR_cols);     
-    end
+%     % Loop for each RGB channel
+%     for c1 = 1:3
+%         % Step 1: Dual Updates (Maximize)
+%         p(:,:,:,c1) = p(:,:,:,c1) + sgm1*opD(x_bar(:,:,c1), HR_rows, HR_cols);     
+%     end
+
+    % Step 1: Dual Updates (Maximize)
+    p(:,:,:,1) = p(:,:,:,1) + sgm1*opD(x_bar(:,:,1), HR_rows, HR_cols);
+    p(:,:,:,2) = p(:,:,:,2) + sgm1*opD(x_bar(:,:,2), HR_rows, HR_cols);
+    p(:,:,:,3) = p(:,:,:,3) + sgm1*opD(x_bar(:,:,3), HR_rows, HR_cols);
     
     % Update Joint Magnitude for p 
     spatial_sq = p(:,:,1,:).^2 + p(:,:,2,:).^2; % Size: [rows, cols, 1, 3]
@@ -66,7 +72,7 @@ for i = 1:max_iter
     mag_p_rep = repmat(mag_p, [1, 1, 2, 3]);
     
     % Apply the L2 ball projection budget (lambda) directly to p
-    p = p ./ max(1, mag_p_rep / lambda);
+    p = p ./ max(1, mag_p_rep / lamda);
     
     for c2 = 1:3
         % Step 1:
@@ -88,12 +94,15 @@ for i = 1:max_iter
     
     % Plot updates
     figure(fig_main);
-    subplot(1,2,2); imshow(x); title(['Calculated Upscale (Iter: ', num2str(i), ')']); 
+    subplot(2,2,3); imshow(x); title(['Calculated Upscale (Iter: ', num2str(i), ')']); 
     drawnow;
 end
 
+% --- Save unique output ---
 timestamp = char(datetime('now', 'Format', 'yyyyMMdd_HHmmss'));
-new_filename = sprintf('upscaled_%s_s%d_iter%g_%s.png', original_name, s, i, timestamp);
+new_filename = sprintf('upscaledChambollePock_%s_s%dx_iter%g_lamda%g_var%g_%s.png', original_name, s, i, lamda, noise_var, timestamp);
+full_save_path = fullfile('../results/Results_VarSuperRes_ChambollePock/', new_filename);
+imwrite(x, full_save_path);
 
 disp('Done');
 
