@@ -7,17 +7,19 @@ clear;
 s = 2; % Scale factor for Super-Resolution (2x upscale)
 
 % img = double(imread('../datasets/balloons_noisy.png')) / 255; 
-original_img = double(imread('../datasets/castle.jpg')) / 255;
-[~, original_name, ~] = fileparts('../datasets/castle.jpg');
-noise_var = 0.01;
-img = degrade_image('../datasets/castle.jpg', s, noise_var);
+filepath = '../datasets/smallerDiv2k/276.jpg';
+original_img = double(imread(filepath)) / 255;
+[~, original_name, ~] = fileparts(filepath);
+noise_var = 0.02;
+img = degrade_image(filepath, s, noise_var);
+% img = degrade_image_v2(filepath, s, noise_var);
 
 % --- Parameters Initialization ---
 sgm1 = 1/8;                         % Gradient Dual Step Size - p
 sgm2 = 1;                           % Data Dual Step Size - q
 tau = 0.99/(sgm1*8 + sgm2);         % Image Step Size
-max_iter = 20;                      % Max main loop iterations
-lamda = 0.5;                        % Lagrange Quotient ë
+max_iter = 10;                      % Max main loop iterations
+lamda = 0.05;                        % Lagrange Quotient ë
 tol = 10^-5;                        % Convergence tolerance
 
 [rows, cols, channels] = size(img);
@@ -35,6 +37,7 @@ q = zeros(rows, cols, 3);
 
 % Initialize x with a basic bicubic upscale of the noisy input as a starting guess
 x = imresize(img, s, 'bicubic');
+% x = imresize(img, s, 'nearest');
 x_bar = x;
 
 % --- Plot and Compare ---
@@ -85,6 +88,8 @@ for i = 1:max_iter
         x_bar(:,:,c2) = 2*x(:,:,c2) - x_old(:,:,c2);
     end
     
+%     x = max(0, min(1, x));
+    
     % Convergence check
     relative_change = norm(x(:) - x_old(:)) / norm(x_old(:));
     if relative_change < tol
@@ -99,9 +104,21 @@ for i = 1:max_iter
 end
 
 % --- Save unique output ---
+
+baseResultDir = '../results/Results_VarSuperRes_ChambollePock';
+
+% Construct the new dynamic folder path for this specific image
+imageSpecificDir = fullfile(baseResultDir, original_name);
+
+% Create the folder if it doesn't already exist
+if ~exist(imageSpecificDir, 'dir')
+    mkdir(imageSpecificDir);
+end
+
 timestamp = char(datetime('now', 'Format', 'yyyyMMdd_HHmmss'));
 new_filename = sprintf('upscaledChambollePock_%s_s%dx_iter%g_lamda%g_var%g_%s.png', original_name, s, i, lamda, noise_var, timestamp);
-full_save_path = fullfile('../results/Results_VarSuperRes_ChambollePock/', new_filename);
+% full_save_path = fullfile('../results/Results_VarSuperRes_ChambollePock/', new_filename);
+full_save_path = fullfile(imageSpecificDir, new_filename);
 imwrite(x, full_save_path);
 
 disp('Done');

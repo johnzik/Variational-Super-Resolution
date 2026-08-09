@@ -7,10 +7,11 @@ clear;
 s = 2; % Scale factor for Super-Resolution (2x upscale)
 
 % img = double(imread('../datasets/balloons_noisy.png')) / 255; 
-original_img = double(imread('../datasets/castle.jpg')) / 255;
-[~, original_name, ~] = fileparts('../datasets/castle.jpg');
+filepath = '../datasets/smallerDiv2k/89.jpg';
+original_img = double(imread(filepath)) / 255;
+[~, original_name, ~] = fileparts(filepath);
 noise_var = 0.01;
-img = degrade_image('../datasets/castle.jpg', s, noise_var);
+img = degrade_image(filepath, s, noise_var);
 
 % --- Parameters Initialization ---
 [rows, cols, channels] = size(img);
@@ -42,7 +43,7 @@ lamda = 0.05;              % Lagrange multiplier for TVp
 
 % Execution Parameters
 tol = 10^-3;        % Convergence tolerance 
-max_iter = 20;     % Max iterations if it doesn't converge
+max_iter = 3;     % Max iterations if it doesn't converge
 
 % --- Plot and Compare ---
 
@@ -109,9 +110,21 @@ for i = 1:max_iter
 end
 
 % --- Save unique output ---
+
+baseResultDir = '../results/Results_VarSuperRes_CondatSplitADMM';
+
+% Construct the new dynamic folder path for this specific image
+imageSpecificDir = fullfile(baseResultDir, original_name);
+
+% Create the folder if it doesn't already exist
+if ~exist(imageSpecificDir, 'dir')
+    mkdir(imageSpecificDir);
+end
+
 timestamp = char(datetime('now', 'Format', 'yyyyMMdd_HHmmss'));
 new_filename = sprintf('upscaledCondatADMM_%s_s%dx_iter%g_lamda%g_%s.png', original_name, s, i, lamda, timestamp);
-full_save_path = fullfile('./results/Results_VarSuperRes_CondatSplitADMM/', new_filename);
+% full_save_path = fullfile('../results/Results_VarSuperRes_CondatSplitADMM/', new_filename);
+full_save_path = fullfile(imageSpecificDir, new_filename);
 imwrite(x, full_save_path);
 
 disp('Done');
