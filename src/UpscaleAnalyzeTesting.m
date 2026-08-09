@@ -23,16 +23,16 @@ original_images_paths = ["../datasets/smallerDiv2k/89.jpg";
                          "../datasets/smallerDiv2k/156.jpg";
                          ];
 
-upscld_images_paths = ["../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_castle_s2x_iter41_lamda0.025_20260801_181412.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_castle_s2x_iter97_lamda0.025_var0.01_20260808_170749.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_276_s2x_iter30_lamda0.025_var0.01_20260808_213542.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_276_s2x_iter60_lamda0.025_var0.01_20260808_213409.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_94_s2x_iter50_lamda0.05_var0.02_20260809_035144.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_94_s2x_iter50_lamda0.025_var0.02_20260809_035004.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_156_s2x_iter50_lamda0.025_var0.01_20260809_035658.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_156_s2x_iter100_lamda0.025_var0.01_20260809_035954.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_156_s2x_iter100_lamda0.025_var0.02_20260809_040242.png";
-                       "../results/Results_VarSuperRes_ChambollePock/upscaledChambollePock_156_s2x_iter100_lamda0.05_var0.02_20260809_040514.png";
+upscld_images_paths = ["../results/Results_VarSuperRes_ChambollePock/89/upscaledChambollePock_castle_s2x_iter41_lamda0.025_20260801_181412.png";
+                       "../results/Results_VarSuperRes_ChambollePock/89/upscaledChambollePock_castle_s2x_iter97_lamda0.025_var0.01_20260808_170749.png";
+                       "../results/Results_VarSuperRes_ChambollePock/276/upscaledChambollePock_276_s2x_iter30_lamda0.025_var0.01_20260808_213542.png";
+                       "../results/Results_VarSuperRes_ChambollePock/276/upscaledChambollePock_276_s2x_iter60_lamda0.025_var0.01_20260808_213409.png";
+                       "../results/Results_VarSuperRes_ChambollePock/94/upscaledChambollePock_94_s2x_iter50_lamda0.05_var0.02_20260809_035144.png";
+                       "../results/Results_VarSuperRes_ChambollePock/94/upscaledChambollePock_94_s2x_iter50_lamda0.025_var0.02_20260809_035004.png";
+                       "../results/Results_VarSuperRes_ChambollePock/156/upscaledChambollePock_156_s2x_iter50_lamda0.025_var0.01_20260809_035658.png";
+                       "../results/Results_VarSuperRes_ChambollePock/156/upscaledChambollePock_156_s2x_iter100_lamda0.025_var0.01_20260809_035954.png";
+                       "../results/Results_VarSuperRes_ChambollePock/156/upscaledChambollePock_156_s2x_iter100_lamda0.025_var0.02_20260809_040242.png";
+                       "../results/Results_VarSuperRes_ChambollePock/156/upscaledChambollePock_156_s2x_iter100_lamda0.05_var0.02_20260809_040514.png";
                        ];
 
 datasetScoring(original_images_paths, upscld_images_paths);
