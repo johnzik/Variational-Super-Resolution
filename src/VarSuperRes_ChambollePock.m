@@ -3,14 +3,16 @@
 clc;
 clear;
 
+disp('Running VarSuperRes_ChambollePock ...');
+
 % --- Load a color image ---
 s = 2; % Scale factor for Super-Resolution (2x upscale)
 
 % img = double(imread('../datasets/balloons_noisy.png')) / 255; 
-filepath = '../datasets/smallerDiv2k/276.jpg';
+filepath = '../datasets/smallerDiv2k/284.jpg';
 original_img = double(imread(filepath)) / 255;
 [~, original_name, ~] = fileparts(filepath);
-noise_var = 0.02;
+noise_var = 0.01;
 img = degrade_image(filepath, s, noise_var);
 % img = degrade_image_v2(filepath, s, noise_var);
 
@@ -18,8 +20,8 @@ img = degrade_image(filepath, s, noise_var);
 sgm1 = 1/8;                         % Gradient Dual Step Size - p
 sgm2 = 1;                           % Data Dual Step Size - q
 tau = 0.99/(sgm1*8 + sgm2);         % Image Step Size
-max_iter = 10;                      % Max main loop iterations
-lamda = 0.05;                        % Lagrange Quotient ë
+max_iter = 100;                      % Max main loop iterations
+lamda = 0.01;                        % Lagrange Quotient ë
 tol = 10^-5;                        % Convergence tolerance
 
 [rows, cols, channels] = size(img);

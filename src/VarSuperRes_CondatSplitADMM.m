@@ -35,7 +35,7 @@ x = imresize(img, s, 'bicubic');
 mi = 1;                 % Penalty
 tau = 0.99/(8+mi);      % Image Step Size
 gamma = 0.99/3;         % Gradient Step Size
-lamda = 0.05;              % Lagrange multiplier for TVp
+lamda = 0.025;              % Lagrange multiplier for TVp
 
 % x0 = 0;                 % Initial High-Res guess
 % v0 = 0;                 % Dense Gradient Field on the sub-pixel grid
@@ -43,7 +43,7 @@ lamda = 0.05;              % Lagrange multiplier for TVp
 
 % Execution Parameters
 tol = 10^-3;        % Convergence tolerance 
-max_iter = 3;     % Max iterations if it doesn't converge
+max_iter = 40;     % Max iterations if it doesn't converge
 
 % --- Plot and Compare ---
 

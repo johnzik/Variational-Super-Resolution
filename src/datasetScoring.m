@@ -4,6 +4,8 @@ function datasetScoring(original_images, upscaled_images)
     %   original_images    - A set of string paths to the original images
     %   upscaled_images    - A set of string paths to the upscaled images
 
+    fprintf('Running Dataset Scoring...\n\n');
+    
     % Get the size of the dataset
     orgN = length(original_images);
     upscldN = length(upscaled_images);
