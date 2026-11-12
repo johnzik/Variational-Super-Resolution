@@ -17,7 +17,7 @@ sgm1 = 1/8;                                 % Gradient Dual Step Size - p
 sgm2 = 1.0;                                 % Data Dual Step Size - q
 tau = 0.99 / (sgm1 * 8 + sgm2 / (s^2));     % Primal Step Size (tau * (8*sgm1 + sgm2/s^2) < 1)
 max_iter = 200;                             % Adequate iterations for convergence
-lamda = 0.04;                               % TV / Huber regularization weight (calibrated for noise_var = 0.02)
+lamda = 0.04;                               % TV / Huber regularization weight (lamda = 0.035-0.045 for noise_var = 0.01)
 alpha = 0.04;                               % Huber-TV threshold (smooths small gradients, prevents staircasing)
 tol = 1e-5;                                 % Convergence tolerance
 
