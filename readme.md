@@ -95,11 +95,7 @@ Variational-Super-Resolution/
 
 1. **Clone the repository:**
    ```bash
-<<<<<<< Updated upstream
    git clone https://github.com/johnzik/Variational-Super-Resolution.git
-=======
-   git clone https://github.com/<your-username>/Variational-Super-Resolution.git
->>>>>>> Stashed changes
    ```
 
 2. **Open MATLAB and navigate into the `src/` directory:**
