@@ -10,7 +10,7 @@ s = 2; % Scale factor for Super-Resolution (2x upscale)
 filepath = '../datasets/smallerDiv2k/89.jpg';
 original_img = double(imread(filepath)) / 255;
 [~, original_name, ~] = fileparts(filepath);
-noise_var = 0.01;
+noise_var = 0.005;
 img = degrade_image(filepath, s, noise_var);
 
 % --- Parameters Initialization ---
@@ -35,15 +35,15 @@ x = imresize(img, s, 'bicubic');
 mi = 1;                 % Penalty
 tau = 0.99/(8+mi);      % Image Step Size
 gamma = 0.99/3;         % Gradient Step Size
-lamda = 0.025;              % Lagrange multiplier for TVp
+lamda = 0.05;              % Lagrange multiplier for TVp
 
 % x0 = 0;                 % Initial High-Res guess
 % v0 = 0;                 % Dense Gradient Field on the sub-pixel grid
 % u0 = 0;                 % Dual Variable 
 
 % Execution Parameters
-tol = 10^-3;        % Convergence tolerance 
-max_iter = 40;     % Max iterations if it doesn't converge
+tol = 10^-4;        % Convergence tolerance 
+max_iter = 10;     % Max iterations if it doesn't converge
 
 % --- Plot and Compare ---
 
@@ -82,14 +82,20 @@ for i = 1:max_iter
         % --- Update Gradient Field v ---
         Constraint1 = opD(x(:,:,c), HR_rows, HR_cols) + opC(vc, HR_rows, HR_cols) + mi*uc;
         vt = vc - gamma * opCadj(Constraint1, HR_rows, HR_cols);
-        v(:,:,:,:,c) = vt - (vt ./ max(abs(vt) / (gamma * mi * lamda), 1));
+        % v(:,:,:,:,c) = vt - (vt ./ max(abs(vt) / (gamma * mi * lamda), 1));
+        mag_vt = sqrt(vt(:,:,1,:).^2 + vt(:,:,2,:).^2); % Size: [HR_rows, HR_cols, 1, 3]
+        mag_vt_rep = repmat(mag_vt, [1, 1, 2, 1]);      % Size: [HR_rows, HR_cols, 2, 3]
+        
+        % Isotropic proximal shrinkage
+        v(:,:,:,:,c) = vt - (vt ./ max(mag_vt_rep / (gamma * mi * lamda), 1));
 
 %         v_tilde = v(:,:,c) - gamma*opCadj( opD(x(:,:,c), HR_rows, HR_cols) + opC(v(:,:,c), HR_rows, HR_cols) + mi*u(:,:,c) );
 %         v(:,:,c) = v_tilde - v_tilde ./ max( abs(v_tilde(:,:,c)) / (gamma*mi*lamda), 1 );
         
         % --- Update Dual Variable u ---
         tmp_opC = opC(v(:,:,:,:,c), HR_rows, HR_cols);
-        u(:,:,:,c) = uc + (opD(x(:,:,c), HR_rows, HR_cols) + tmp_opC(:,:,:,c)) / mi;
+        % u(:,:,:,c) = uc + (opD(x(:,:,c), HR_rows, HR_cols) + tmp_opC(:,:,:,c)) / mi;
+        u(:,:,:,c) = uc + (opD(x(:,:,c), HR_rows, HR_cols) + tmp_opC) / mi;
 %         u(:,:,c) = u(:,:,c) + ( opD(x(:,:,c), HR_rows, HR_cols) + opC(v(:,:,c), HR_rows, HR_cols) ) / mi;
     end
     % Plots update
@@ -270,14 +276,14 @@ end
 
 % Constraint Operator C (-L*)
 function C_v = opC(v, rows, cols)
-    C_v = -opLadj(v, rows, cols);
-%     C_v = -opL(v, rows, cols);
+    % C_v = -opLadj(v, rows, cols);
+    C_v = -opL(v, rows, cols);
 end
 
 % Adjoint Constraint Operator C* (-L)
 function Cst_y = opCadj(y, rows, cols)
-    Cst_y = -opL(y, rows, cols);
-%     Cst_y = -opLadj(y, rows, cols);
+    % Cst_y = -opL(y, rows, cols);
+    Cst_y = -opLadj(y, rows, cols);
 end
 
 % Downscaling Operator A (High-Res to Low-Res)

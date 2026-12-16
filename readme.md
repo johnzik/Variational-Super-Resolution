@@ -20,7 +20,7 @@ Sample 2× super-resolution and denoising results on `smallerDiv2k/89.jpg` (Mont
 
 | Chambolle–Pock Huber-TV (λ = 0.04, 104 iters) | Condat Split-ADMM (λ = 0.05, 10 iters) |
 | :---: | :---: |
-| ![Chambolle-Pock Huber-TV](results/Results_VarSuperRes_ChambollePock/89/upscaledChambollePock_89_s2x_iter104_lamda0.04_var0.01_20261112_182751.png) | ![Condat Split-ADMM](results/Results_VarSuperRes_CondatSplitADMM/89/upscaledCondatADMM_89_s2x_iter10_lamda0.05_20261101_175507.png) |
+| ![Chambolle-Pock Huber-TV](results/Results_VarSuperRes_ChambollePock/89/upscaledChambollePock_89_s2x_iter104_lamda0.04_var0.01_20261112_182751.png) | ![Condat Split-ADMM](results/Results_VarSuperRes_CondatSplitADMM/89/upscaledCondatADMM_89_s2x_iter10_lamda0.05_20261217_014034.png) |
 
 ---
 
